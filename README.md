@@ -10,6 +10,7 @@ Each top-level skill directory (e.g. `web-browse/`) is self-contained.
 | Skill | Description |
 | --- | --- |
 | [web-browse](./web-browse) | Render JS-heavy pages in Chrome (headless or visible, CDP) and extract text, HTML, links, screenshots, or PDFs; supports clicking, typing, JS evaluation, and a persistent visible browser for human login; screenshots are viewable by the agent (multimodal) |
+| [teachme](./teachme) | Structured Socratic tutoring when you explicitly ask to be taught, quizzed, or drilled to mastery: diagnostic placement, a skill map with levels 0–5, strict level rules, spaced review, final assessment. Not for one-off "explain X" questions |
 
 ## Extensions
 
@@ -22,8 +23,9 @@ Each top-level skill directory (e.g. `web-browse/`) is self-contained.
 ```bash
 git clone https://github.com/scott88lee/piSkills
 
-# skill -> ~/.agents/skills/
+# skills -> ~/.agents/skills/
 cp -r piSkills/web-browse ~/.agents/skills/
+cp -r piSkills/teachme ~/.agents/skills/
 
 # extension -> ~/.pi/agent/extensions/
 mkdir -p ~/.pi/agent/extensions
@@ -38,6 +40,7 @@ Extensions load from `~/.pi/agent/extensions/` on pi startup; restart pi or run
 
 - **web-browse**: system Chrome/Chromium + Node >= 22. No npm dependencies.
 - **sudo-confirm**: none. pi compiles the TypeScript for you.
+- **teachme**: none. Instructions only, no scripts.
 
 ## Verify
 
@@ -46,4 +49,7 @@ Extensions load from `~/.pi/agent/extensions/` on pi startup; restart pi or run
 node ~/.agents/skills/web-browse/scripts/browse.mjs text https://example.com
 
 # sudo-confirm — ask pi to run `sudo id`; it should prompt for confirmation first
+
+# teachme — force-load it directly
+#   /skill:teachme recursion
 ```
