@@ -23,7 +23,7 @@ node scripts/search.mjs fetch <url>            # readable text of one page
 ## Notes
 
 - Backend is DuckDuckGo's HTML endpoint via POST; no API key, no npm install, no Chrome. Returns ~10 results per request, so `--count` above 10 adds nothing.
-- `fetch` is a no-JavaScript text extractor: it works for static pages (docs, blogs, news articles). If `fetch` output looks like a loading shell or is empty, the page is JavaScript-rendered — that's when to fall back to the **web-browse** skill.
+- `fetch` is a no-JavaScript text extractor (output truncated at 15,000 chars): it works for static pages (docs, blogs, news articles). If `fetch` output looks like a loading shell or is empty, the page is JavaScript-rendered — that's when to fall back to the **web-browse** skill.
 - DuckDuckGo may trip its bot check (`HTTP 202`). The script retries once automatically; if it still fails, wait ~30s and retry with rephrased terms.
 - Options: `--timeout <ms>` (default 20000), `--count <n>` (default 10), `--df d|w|m|y` (news freshness, default `w`), `-h`.
 

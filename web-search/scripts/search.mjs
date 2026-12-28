@@ -11,7 +11,7 @@
  *   node search.mjs fetch <url>                  # readable text of a page
  *
  * Options:
- *   --count N       max results (search/news; backend caps ~20)
+ *   --count N       max results (search/news; backend returns ~10)
  *   --df d|w|m|y    news freshness: day, week, month, year (default: w)
  *   --timeout MS    request timeout ms (default: 20000)
  *
@@ -101,8 +101,15 @@ function getOpt(name, fallback) {
   return fallback;
 }
 
-const optTimeout = Number(getOpt("timeout", 20000));
-const optCount = Math.max(1, Number(getOpt("count", 10)));
+function getNum(name, fallback) {
+  const raw = getOpt(name, String(fallback));
+  const n = Number(raw);
+  if (!Number.isFinite(n) || n <= 0) fail(`--${name} must be a positive number, got: ${raw}`);
+  return n;
+}
+
+const optTimeout = getNum("timeout", 20000);
+const optCount = Math.min(100, Math.max(1, getNum("count", 10)));
 
 // ---- DDG search -------------------------------------------------------
 
