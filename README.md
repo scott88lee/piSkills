@@ -9,6 +9,7 @@ Each top-level skill directory (e.g. `web-browse/`) is self-contained.
 
 | Skill | Description |
 | --- | --- |
+| [web-search](./web-search) | Search the live web via DuckDuckGo (no API key, no browser): ranked results with title/URL/snippet, freshness-filtered news mode, plus a plain-HTTP page fetcher. Zero dependencies; prefer for search/discovery |
 | [web-browse](./web-browse) | Render JS-heavy pages in Chrome (headless or visible, CDP) and extract text, HTML, links, screenshots, or PDFs; supports clicking, typing, JS evaluation, and a persistent visible browser for human login; screenshots are viewable by the agent (multimodal) |
 | [teachme](./teachme) | Structured Socratic tutoring when you explicitly ask to be taught, quizzed, or drilled to mastery: diagnostic placement, a skill map with levels 0–5, strict level rules, spaced review, final assessment. Not for one-off "explain X" questions |
 
@@ -24,6 +25,7 @@ Each top-level skill directory (e.g. `web-browse/`) is self-contained.
 git clone https://github.com/scott88lee/piSkills
 
 # skills -> ~/.agents/skills/
+cp -r piSkills/web-search ~/.agents/skills/
 cp -r piSkills/web-browse ~/.agents/skills/
 cp -r piSkills/teachme ~/.agents/skills/
 
@@ -38,6 +40,7 @@ Extensions load from `~/.pi/agent/extensions/` on pi startup; restart pi or run
 
 ## Requirements
 
+- **web-search**: Node >= 18 (built-in `fetch`). No npm dependencies, no browser, no API key.
 - **web-browse**: system Chrome/Chromium + Node >= 22. No npm dependencies.
 - **sudo-confirm**: none. pi compiles the TypeScript for you.
 - **teachme**: none. Instructions only, no scripts.
@@ -45,6 +48,11 @@ Extensions load from `~/.pi/agent/extensions/` on pi startup; restart pi or run
 ## Verify
 
 ```bash
+# web-search
+node ~/.agents/skills/web-search/scripts/search.mjs search "pi coding agent"
+node ~/.agents/skills/web-search/scripts/search.mjs news "open source ai" --df d
+node ~/.agents/skills/web-search/scripts/search.mjs fetch https://pi.dev
+
 # web-browse
 node ~/.agents/skills/web-browse/scripts/browse.mjs text https://example.com
 
