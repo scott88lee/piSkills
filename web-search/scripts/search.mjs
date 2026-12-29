@@ -151,6 +151,10 @@ async function ddgSearch(query, { df } = {}) {
   }));
 }
 
+function dfLabel(df) {
+  return { d: "day", w: "week", m: "month", y: "year" }[df] || df;
+}
+
 // ---- commands ---------------------------------------------------------
 
 switch (cmd) {
@@ -211,8 +215,4 @@ switch (cmd) {
 
   default:
     fail(`Unknown command: ${cmd}\nRun with -h for help.`);
-}
-
-function dfLabel(df) {
-  return { d: "day", w: "week", m: "month", y: "year" }[df] || df;
 }
